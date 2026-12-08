@@ -1,213 +1,109 @@
-<h1>LOG 4823</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG 4823</title>
+  <style>
+    body {
+      background-color: black;
+      color: #cfcfcf;
+      font-family: monospace;
+      padding: 24px;
+    }
 
-<p>
-DATE: UNKNOWN<br>
-STATUS: PARTIALLY RECOVERED<br>
-ACCESS LEVEL: LIMITED
-</p>
+    h1, h2 {
+      color: red;
+    }
 
-<hr>
+    .alive {
+      color: lime;
+      font-weight: bold;
+    }
 
-<h2>SUBJECT FILES</h2>
+    hr {
+      border: 1px solid #333;
+    }
 
-<p>
-<strong>Markiplier</strong><br>
-Status: <span class="morphed">MORPHED</span><br>
-Strength: 15/??<br>
-Speed: 7.5/10<br>
-Log Note: "He just didn’t listen"
-</p>
+    .subject {
+      line-height: 1.7;
+      border-left: 2px solid #333;
+      padding-left: 14px;
+      margin: 22px 0;
+    }
 
-<p>
-<strong>Yub</strong><br>
-Status: <span class="morphed">MORPHED</span><br>
-Strength: 14.3/??<br>
-Speed: 8.5/10<br>
-Log Note: "He was oblivious"
-</p>
+    #more {
+      color: #ff2a2a;
+    }
 
-<p>
-<strong>JimmyHere</strong><br>
-Status: <span class="alive">ALIVE</span><br>
-Strength: 7.5/10<br>
-Speed: 7/10<br>
-Log Note: "Swaws"
-</p>
+    #hiddenZone {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      width: 90px;
+      height: 90px;
+      opacity: 0;
+      cursor: pointer;
+    }
+  </style>
+</head>
 
-<p>
-<strong>StanleyMOV</strong><br>
-Status: <span class="alive">ALIVE</span><br>
-Strength: 8/10<br>
-Speed: 8.5/10<br>
-Log Note: "Fish!"
-</p>
+<body>
+  <h1>LOG 4823</h1>
 
-</p>
-<strong>SR.Pelo</strong><br>
-<div style="color: #ff8800;">Status: MISSING</div>
-Strength: ??/??<br>
-Speed: ??/??<br>
-Log Note: "he didn't notice"
-</p>
+  <p>
+    DATE: UNKNOWN<br>
+    STATUS: PARTIALLY RECOVERED<br>
+    ACCESS LEVEL: LIMITED
+  </p>
 
-<p>
-<strong>Technoblade</strong><br>
-Status: <span class="alive">ALIVE</span><br>
-Strength: 10/10<br>
-Speed: 10/10<br>
-Log Note: "Technoblade never dies!"
-</p>
+  <hr>
 
-<p>
-<strong>Jmancurly</strong><br>
-Status: <span class="morphed">MORPHED</span><br>
-Strength: 18/??<br>
-Speed: 8.5/10<br>
-Log Note: "felt it within"
-</p>
+  <h2>SUBJECT FILES</h2>
 
-<hr>
+  <div class="subject">
+    <strong>SomeYeepsPlayer</strong><br>
+    Status: <span class="alive">ALIVE</span><br>
+    Classification: UNINFECTED<br>
+    Record: ACTIVE<br>
+    Strength: UNKNOWN<br>
+    Speed: UNKNOWN<br>
+    Log Note: "Still connected. No signs of infection detected."
+  </div>
 
-<p id="more">[DATA EXPUNGED]</p>
+  <hr>
 
-<script>
-setTimeout(() => {
-    document.getElementById("more").innerText = "...it left you something. check the console...";
-}, 6000);
-</script>
+  <p id="more">[DATA EXPUNGED]</p>
 
-<style>
-body {
-    background-color: black;
-    color: #cfcfcf;
-    font-family: monospace;
-}
+  <div id="hiddenZone" onclick="enterSecret()" aria-label="Hidden access"></div>
 
-h1, h2 {
-    color: red;
-}
+  <script>
+    setTimeout(() => {
+      document.getElementById("more").innerText =
+        "...it left you something. check the console...";
+    }, 6000);
 
-.morphed {
-    color: crimson;
-    font-weight: bold;
-}
-
-.alive {
-    color: lime;
-}
-
-hr {
-    border: 1px solid #333;
-}
-</style>
-
-<script>
-setInterval(() => {
-    if (Math.random() < 0.1) {
+    setInterval(() => {
+      if (Math.random() < 0.1) {
         document.body.style.filter = "blur(1px)";
         setTimeout(() => {
-            document.body.style.filter = "none";
+          document.body.style.filter = "none";
         }, 100);
+      }
+    }, 500);
+
+    function enterSecret() {
+      window.location.href = "secret.html";
     }
-}, 500);
-</script>
 
-<div id="hiddenZone" onclick="enterSecret()"></div>
-
-<style>
-#hiddenZone {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 90px;
-    height: 90px;
-    opacity: 100; 
-    cursor: pointer;
-}
-</style>
-
-<script>
-function enterSecret() {
-    window.location.href = "secret.html";
-}
-</script>
-
-<script>
-console.log("%cyou found it", "color: red; font-size: 20px; font-family: monospace;");
-console.log("%chttps://youtu.be/NT_X0JJ3Vwk", "color: orange; font-size: 14px;");
-</script>
-
-<!-- IMAGE VIEWER -->
-<div id="viewer" style="
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: black;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 999;
-" onclick="closeViewer()">
-    <img id="viewerImg" src="" style="max-width: 80%; max-height: 80%;">
-</div>
-
-<script>
-// make names clickable
-document.querySelectorAll("strong").forEach(name => {
-    name.style.cursor = "pointer";
-
-    name.addEventListener("click", () => {
-        const text = name.innerText.toLowerCase();
-
-        if (text.includes("markiplier")) {
-            showImage("markiplier.png");
-        }
-        if (text.includes("yub")) {
-            showImage("yub.png");
-        }
-        if (text.includes("jmancurly")) {
-            showImage("jmancurly.png");
-        }
-        if (text.includes("sr.pelo")) {
-    
-    const viewer = document.getElementById("viewer");
-    const img = document.getElementById("viewerImg");
-
-    viewer.style.display = "flex";
-    img.style.opacity = "0";
-
-    setTimeout(() => {
-        img.src = "srpelo.png";
-        img.style.opacity = "1";
-    }, 1200);
-
-    let flickerCount = 0;
-    let flicker = setInterval(() => {
-        img.style.opacity = Math.random() > 0.5 ? "0" : "1";
-        flickerCount++;
-
-        if (flickerCount > 8) {
-            clearInterval(flicker);
-            img.style.opacity = "1";
-        }
-    }, 70);
-}
-    });
-});
-
-// show image
-function showImage(src) {
-    const viewer = document.getElementById("viewer");
-    const img = document.getElementById("viewerImg");
-
-    img.src = src;
-    viewer.style.display = "flex";
-}
-
-// close image
-function closeViewer() {
-    document.getElementById("viewer").style.display = "none";
-}
-</script>
+    console.log(
+      "%cyou found it",
+      "color: red; font-size: 20px; font-family: monospace;"
+    );
+    console.log(
+      "%chttps://youtu.be/NT_X0JJ3Vwk",
+      "color: orange; font-size: 14px;"
+    );
+  </script>
+</body>
+</html>

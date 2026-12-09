@@ -1,121 +1,215 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>log_0686</title>
-
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      background-color: black;
-      color: #ff2a2a;
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 24px;
+      background: #050505;
+      color: #ff3030;
       font-family: monospace;
-      padding: 40px;
     }
 
     h1 {
       text-align: center;
       letter-spacing: 3px;
+      font-size: clamp(1.3rem, 4vw, 2rem);
     }
 
-    .entry {
-      margin-top: 40px;
-      white-space: pre-line;
-    }
-
-    .flicker {
-      animation: flicker 2s infinite;
-    }
+    .flicker { animation: flicker 2s infinite; }
 
     @keyframes flicker {
-      0% { opacity: 1; }
-      50% { opacity: 0.4; }
-      100% { opacity: 1; }
+      0%, 100% { opacity: 1; }
+      50% { opacity: .48; }
+    }
+
+    .meta {
+      margin: 34px auto 0;
+      max-width: 760px;
+      color: #8f2424;
+      font-size: 12px;
+      letter-spacing: 1px;
+      line-height: 1.8;
     }
 
     #unlockBtn {
       display: block;
-      margin: 60px auto;
-      background: black;
-      color: #550000;
-      border: 1px solid #220000;
-      padding: 10px 20px;
+      margin: 42px auto;
+      padding: 12px 24px;
+      background: #080000;
+      color: #a92828;
+      border: 1px solid #552020;
+      font: inherit;
+      letter-spacing: 2px;
       cursor: pointer;
-      font-family: monospace;
+      transition: .2s ease;
     }
 
     #unlockBtn:hover {
-      color: red;
-      border-color: red;
+      color: #ff5555;
+      border-color: #ff3030;
+      box-shadow: 0 0 14px #8b111144;
     }
 
     #log {
       display: none;
+      max-width: 760px;
+      margin: 42px auto 0;
+      min-height: 220px;
+    }
+
+    .entry {
+      margin: 0 0 24px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
+
+    .entry-label {
+      color: #9b2929;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      font-size: 12px;
+    }
+
+    #playbackStatus {
+      min-height: 18px;
+      margin: 20px auto;
+      max-width: 760px;
+      color: #762020;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      margin-left: 4px;
+      background: #ff3030;
+      vertical-align: -2px;
+      animation: blink .8s steps(2, start) infinite;
+    }
+
+    @keyframes blink { to { visibility: hidden; } }
+
+    @media (max-width: 600px) {
+      body { padding: 28px 18px; }
+      .meta { font-size: 11px; }
     }
   </style>
 </head>
-
 <body>
-
   <h1 class="flicker">[LOG_0686]</h1>
 
-  <button id="unlockBtn" onclick="unlockLogs()">continue</button>
+  <div class="meta">
+    FILE: RECORDING_01<br>
+    SUBJECT: CONNECTION ISSUES<br>
+    DATE: UNKNOWN<br>
+    AUDIO: <span id="audioState">READY</span>
+  </div>
 
-  <div id="log"></div>
+  <button id="unlockBtn" type="button">PLAY RECORDING</button>
+
+  <div id="playbackStatus">AWAITING PLAYBACK...</div>
+  <div id="log" aria-live="polite">
+    <div class="entry-label">TRANSCRIPTION // LIVE</div>
+    <div id="transcript"></div>
+  </div>
+
+  <audio id="recording" preload="auto">
+    <source src="recording-01.mp3" type="audio/mpeg">
+  </audio>
 
   <script>
+    const audio = document.getElementById("recording");
+    const button = document.getElementById("unlockBtn");
+    const log = document.getElementById("log");
+    const transcript = document.getElementById("transcript");
+    const status = document.getElementById("playbackStatus");
+    const audioState = document.getElementById("audioState");
 
-    const entries = [
-`date: unknown
-journal entry 1
-"it's reacting when i go through the pages. i guess it doesn't like when i continue on."`,
-
-`date: unknown
-journal entry 2
-"This infection is spreading fast. theres gotta be a way to stop it. i remember it all starting. Youtube, and everything else like it all got hacked. Now, every time you post, you get infected. i don't know how. but it's fatal."
-
-`90843
-"01111001 01101111 01110101 00100000 01100001 01110010 01100101 01101110 00100111 01110100 00100000 01110011 01110101 01110000 01110000 01101111 01110011 01100101 01100100 00100000 01110100 01101111 00100000 01100010 01100101 00100000 01110111 01101001 01110100 01101110 01100101 01110011 01110011 01101001 01101110 01100111 00100000 01110100 01101000 01100101 01110011 01100101 00100000 01100101 01101110 01110100 01110010 01101001 01100101 01110011 00101110 00100000 01110100 01110101 01110010 01101110 00100000 01100010 01100001 01100011 01101011 00100000 01101110 01101111 01110111 00100000 01100001 01101110 01100100 00100000 01101100 01100101 01100001 01110110 01100101 00100000 01110100 01101000 01101001 01110011 00100000 01110000 01101100 01100001 01100011 01100101 00100000 01100010 01100101 01100110 01101111 01110010 01100101 00100000 01101001 01110100 00100000 01100011 01101111 01101101 01100101 01110011 00100000 01110100 01101111 00100000 01100111 01100101 01110100 00100000 01111001 01101111 01110101 00101110"
+    // Phrase start times, measured from the beginning of the recording.
+    const cues = [
+      { time: 1.7, text: "Okay, so I've been having" },
+      { time: 3.8, text: "some connection issues lately." },
+      { time: 6.4, text: "It's not really anything major," },
+      { time: 7.1, text: "just random lag spikes here and there." },
+      { time: 11.4, text: "But the timing is weird." },
+      { time: 13.2, text: "It always seems to happen" },
+      { time: 14.0, text: "when I'm doing something important." },
+      { time: 16.7, text: "I'll be building something," },
+      { time: 17.5, text: "moving stuff around," },
+      { time: 20.0, text: "and suddenly everything just freezes." },
+      { time: 24.3, text: "And then a few seconds later," },
+      { time: 25.7, text: "it's fine again." },
+      { time: 29.5, text: "I've checked my connection." },
+      { time: 31.9, text: "Everything seems normal." },
+      { time: 32.6, text: "I don't know." },
+      { time: 33.6, text: "It's probably just Yeeps being Yeeps." },
+      { time: 36.6, text: "Still, it's getting pretty annoying." },
+      { time: 39.2, text: "Hopefully it stops soon." }
     ];
 
-    const logContainer = document.getElementById("log");
+    let nextCue = 0;
+    let started = false;
 
-    function typeText(element, text, speed = 35, callback) {
+    function typePhrase(text) {
+      const line = document.createElement("div");
+      line.className = "entry";
+      transcript.appendChild(line);
+
       let i = 0;
-
-      function typing() {
-        if (i < text.length) {
-          element.innerHTML += text.charAt(i);
-          i++;
-          setTimeout(typing, speed);
-        } else if (callback) {
-          callback();
-        }
+      function typeNext() {
+        if (i >= text.length) return;
+        line.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeNext, 19);
       }
-
-      typing();
+      typeNext();
     }
 
-    function typeEntriesSequentially(index = 0) {
-      if (index >= entries.length) return;
+    button.addEventListener("click", async () => {
+      if (started) return;
+      started = true;
+      button.style.display = "none";
+      log.style.display = "block";
+      status.textContent = "PLAYING RECORDING_01...";
+      audioState.textContent = "PLAYING";
 
-      let div = document.createElement("div");
-      div.className = "entry";
-      logContainer.appendChild(div);
+      try {
+        await audio.play();
+      } catch (error) {
+        status.textContent = "AUDIO COULD NOT START. CHECK THAT recording-01.mp3 IS IN THE REPOSITORY ROOT.";
+        audioState.textContent = "FILE NOT FOUND";
+        started = false;
+        button.style.display = "block";
+        button.textContent = "RETRY";
+      }
+    });
 
-      typeText(div, entries[index], 35, () => {
-        setTimeout(() => {
-          typeEntriesSequentially(index + 1);
-        }, 800); // pause between entries
-      });
-    }
+    audio.addEventListener("timeupdate", () => {
+      while (nextCue < cues.length && audio.currentTime >= cues[nextCue].time) {
+        typePhrase(cues[nextCue].text);
+        nextCue++;
+      }
+    });
 
-    function unlockLogs() {
-      document.getElementById("unlockBtn").style.display = "none";
-      document.getElementById("log").style.display = "block";
+    audio.addEventListener("ended", () => {
+      status.textContent = "END OF RECORDING // 00:43";
+      audioState.textContent = "COMPLETE";
+    });
 
-      typeEntriesSequentially();
-    }
-
+    audio.addEventListener("error", () => {
+      audioState.textContent = "AUDIO FILE MISSING";
+    });
   </script>
-
 </body>
 </html>

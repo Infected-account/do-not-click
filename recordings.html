@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RECORDINGS // ARCHIVE</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 34px 20px 60px;
+  background: #050607;
+  color: #c8d0d2;
+  font-family: "Courier New", monospace;
+}
+.shell { max-width: 1040px; margin: auto; }
+.topline {
+  display: flex; justify-content: space-between; gap: 12px;
+  color: #607176; font-size: 11px; letter-spacing: 2px;
+  border-bottom: 1px solid #1b292d; padding-bottom: 12px;
+}
+h1 {
+  color: #d8e1e3; font-size: clamp(26px, 5vw, 42px);
+  letter-spacing: 5px; text-align: center; margin: 42px 0 8px;
+  text-shadow: 0 0 18px #8aa4aa33;
+}
+.subtitle { text-align: center; color: #66777b; font-size: 11px; letter-spacing: 3px; }
+.warning {
+  margin: 32px auto; padding: 12px 15px; max-width: 760px;
+  border: 1px solid #493b24; background: #17140e;
+  color: #b99a62; font-size: 11px; line-height: 1.7;
+}
+.layout {
+  display: grid; grid-template-columns: 290px minmax(0, 1fr);
+  gap: 18px; align-items: start;
+}
+.panel {
+  border: 1px solid #243338; background: #090e10;
+  box-shadow: 0 8px 30px #0008;
+}
+.panel-title {
+  padding: 12px 14px; border-bottom: 1px solid #243338;
+  color: #8fa5aa; font-size: 11px; letter-spacing: 2px;
+}
+.record {
+  display: block; width: 100%; padding: 15px 14px;
+  border: 0; border-bottom: 1px solid #1a282c;
+  background: transparent; color: #b9c7ca; text-align: left;
+  font: inherit; cursor: pointer; transition: background .2s, color .2s;
+}
+.record:hover, .record.active { background: #132024; color: #e2eeee; }
+.record strong { display: block; font-size: 12px; letter-spacing: 1px; }
+.record span { display: block; margin-top: 7px; color: #65787d; font-size: 10px; }
+.pending { color: #a88b5a !important; }
+.viewer { padding: 16px; }
+.screen {
+  position: relative; background: #020405; border: 1px solid #1d2b30;
+  aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+}
+.screen::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, #ffffff08 4px);
+}
+#footage { display: none; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.placeholder { text-align: center; padding: 20px; color: #53666b; font-size: 11px; line-height: 2; letter-spacing: 1px; }
+.placeholder b { display: block; color: #91a1a5; font-size: 14px; margin-bottom: 8px; }
+.details { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.detail { padding: 11px; background: #0d1416; border: 1px solid #1d2b30; min-height: 62px; }
+.detail label { display: block; color: #60757a; font-size: 9px; letter-spacing: 2px; margin-bottom: 7px; }
+.detail span { color: #b7c5c8; font-size: 11px; }
+.notes { margin-top: 14px; padding: 13px; border-left: 2px solid #536b70; background: #0c1214; }
+.notes label { display: block; color: #71888d; font-size: 10px; letter-spacing: 2px; margin-bottom: 8px; }
+.notes p { margin: 0; color: #a9b7ba; font-size: 12px; line-height: 1.7; }
+.footer { margin-top: 28px; text-align: center; color: #435257; font-size: 10px; letter-spacing: 2px; }
+.flicker { animation: flicker 5s infinite; }
+@keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .72; } 98% { opacity: .92; } }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  .details { grid-template-columns: 1fr 1fr; }
+  .topline { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><span>YEEPS NETWORK // INTERNAL ARCHIVE</span><span>ACCESS: LIMITED</span></div>
+  <h1 class="flicker">RECORDINGS</h1>
+  <div class="subtitle">GAMEPLAY CAPTURE DATABASE</div>
+
+  <div class="warning">
+    ARCHIVE NOTICE: Some footage may be incomplete or corrupted.
+    Do not treat missing frames as evidence of a connection failure.
+  </div>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-title">AVAILABLE FILES // 01</div>
+      <button class="record active" id="record001" type="button">
+        <strong>RECORDING_001</strong>
+        <span>GNOME CAPITAL // PRIVATE SESSION</span>
+        <span class="pending">STATUS: AWAITING FOOTAGE</span>
+      </button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title" id="viewerTitle">SELECTED FILE // RECORDING_001</div>
+      <div class="viewer">
+        <div class="screen">
+          <div class="placeholder" id="placeholder">
+            <b>NO VIDEO DATA FOUND</b>
+            FOOTAGE HAS NOT BEEN ATTACHED TO THIS FILE.
+          </div>
+          <video id="footage" controls preload="metadata">
+            Your browser does not support video playback.
+          </video>
+        </div>
+
+        <div class="details">
+          <div class="detail"><label>LOCATION</label><span>Gnome Capital</span></div>
+          <div class="detail"><label>SESSION TYPE</label><span>Private Session</span></div>
+          <div class="detail"><label>DATE</label><span>Unknown</span></div>
+          <div class="detail"><label>FILE STATUS</label><span id="fileStatus" class="pending">AWAITING UPLOAD</span></div>
+        </div>
+
+        <div class="notes">
+          <label>ARCHIVE NOTES</label>
+          <p>Initial gameplay capture. No incident notes have been entered.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">END OF AVAILABLE RECORDS // DO NOT DISTRIBUTE</div>
+</div>
+
+<script>
+const video = document.getElementById("footage");
+const placeholder = document.getElementById("placeholder");
+const fileStatus = document.getElementById("fileStatus");
+const recordButton = document.getElementById("record001");
+
+recordButton.addEventListener("click", () => {
+  recordButton.classList.add("active");
+  video.src = "recording-001.mp4";
+  video.style.display = "block";
+  placeholder.style.display = "none";
+  fileStatus.textContent = "LOADING FILE...";
+  video.load();
+});
+
+video.addEventListener("loadedmetadata", () => {
+  fileStatus.textContent = "AVAILABLE";
+  fileStatus.classList.remove("pending");
+});
+
+video.addEventListener("error", () => {
+  video.style.display = "none";
+  placeholder.style.display = "block";
+  placeholder.innerHTML = "<b>VIDEO FILE NOT FOUND</b>Upload recording-001.mp4 to the repository root, then refresh this page.";
+  fileStatus.textContent = "AWAITING UPLOAD";
+  fileStatus.classList.add("pending");
+});
+</script>
+</body>
+</html>

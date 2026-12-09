@@ -7,12 +7,8 @@
 <style>
 * { box-sizing: border-box; }
 body {
-  margin: 0;
-  min-height: 100vh;
-  padding: 34px 20px 60px;
-  background: #050607;
-  color: #c8d0d2;
-  font-family: "Courier New", monospace;
+  margin: 0; min-height: 100vh; padding: 34px 20px 60px;
+  background: #050607; color: #c8d0d2; font-family: "Courier New", monospace;
 }
 .shell { max-width: 1040px; margin: auto; }
 .topline {
@@ -31,29 +27,40 @@ h1 {
   border: 1px solid #493b24; background: #17140e;
   color: #b99a62; font-size: 11px; line-height: 1.7;
 }
-.layout {
-  display: grid; grid-template-columns: 290px minmax(0, 1fr);
-  gap: 18px; align-items: start;
-}
-.panel {
-  border: 1px solid #243338; background: #090e10;
-  box-shadow: 0 8px 30px #0008;
-}
-.panel-title {
-  padding: 12px 14px; border-bottom: 1px solid #243338;
-  color: #8fa5aa; font-size: 11px; letter-spacing: 2px;
-}
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 18px; align-items: start; }
+.panel { border: 1px solid #243338; background: #090e10; box-shadow: 0 8px 30px #0008; }
+.panel-title { padding: 12px 14px; border-bottom: 1px solid #243338; color: #8fa5aa; font-size: 11px; letter-spacing: 2px; }
 .record {
-  display: block; width: 100%; padding: 15px 14px;
-  border: 0; border-bottom: 1px solid #1a282c;
-  background: transparent; color: #b9c7ca; text-align: left;
-  font: inherit; cursor: pointer; transition: background .2s, color .2s;
+  display: block; width: 100%; padding: 15px 14px; border: 0;
+  border-bottom: 1px solid #1a282c; background: transparent; color: #b9c7ca;
+  text-align: left; font: inherit; cursor: pointer; transition: background .2s, color .2s;
 }
 .record:hover, .record.active { background: #132024; color: #e2eeee; }
 .record strong { display: block; font-size: 12px; letter-spacing: 1px; }
 .record span { display: block; margin-top: 7px; color: #65787d; font-size: 10px; }
-.pending { color: #a88b5a !important; }
+.locked { color: #a88b5a !important; }
 .viewer { padding: 16px; }
+.gate {
+  max-width: 420px; margin: 28px auto; padding: 24px;
+  border: 1px solid #293b40; background: #080d0f; text-align: center;
+}
+.gate-mark { color: #8fa5aa; font-size: 10px; letter-spacing: 3px; }
+.gate h2 { color: #d1dcde; font-size: 17px; letter-spacing: 2px; margin: 18px 0 8px; }
+.gate p { color: #718388; font-size: 11px; line-height: 1.7; }
+#accessCode {
+  width: 100%; margin-top: 12px; padding: 13px;
+  border: 1px solid #34484e; outline: none; background: #030607;
+  color: #d7e2e4; text-align: center; font: 18px "Courier New", monospace;
+  letter-spacing: 8px;
+}
+#accessCode:focus { border-color: #829ba1; box-shadow: 0 0 12px #607e8622; }
+#unlockButton {
+  width: 100%; margin-top: 12px; padding: 12px;
+  border: 1px solid #526a70; background: #142126; color: #cbd8da;
+  font: 11px "Courier New", monospace; letter-spacing: 2px; cursor: pointer;
+}
+#unlockButton:hover { background: #1b3036; }
+#gateMessage { min-height: 16px; margin-top: 13px; color: #a66b5f; font-size: 10px; letter-spacing: 1px; }
 .screen {
   position: relative; background: #020405; border: 1px solid #1d2b30;
   aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
@@ -75,6 +82,7 @@ h1 {
 .footer { margin-top: 28px; text-align: center; color: #435257; font-size: 10px; letter-spacing: 2px; }
 .flicker { animation: flicker 5s infinite; }
 @keyframes flicker { 0%, 96%, 100% { opacity: 1; } 97% { opacity: .72; } 98% { opacity: .92; } }
+.hidden { display: none !important; }
 @media (max-width: 720px) {
   .layout { grid-template-columns: 1fr; }
   .details { grid-template-columns: 1fr 1fr; }
@@ -89,48 +97,56 @@ h1 {
   <div class="subtitle">GAMEPLAY CAPTURE DATABASE</div>
 
   <div class="warning">
-    ARCHIVE NOTICE: Some footage may be incomplete or corrupted.
-    Do not treat missing frames as evidence of a connection failure.
+    ARCHIVE NOTICE: Each recording requires an individual access code.
+    Unauthorized attempts may be logged.
   </div>
 
   <main class="layout">
     <section class="panel">
-      <div class="panel-title">AVAILABLE FILES // 01</div>
+      <div class="panel-title">ARCHIVE INDEX // 01 FILE</div>
       <button class="record active" id="record001" type="button">
         <strong>RECORDING_001</strong>
-        <span>GNOME CAPITAL // PRIVATE SESSION</span>
-        <span class="pending">STATUS: AWAITING FOOTAGE</span>
+        <span>PRIVATE WORLD // GAMEPLAY CAPTURE</span>
+        <span class="locked">STATUS: ENCRYPTED</span>
       </button>
     </section>
 
     <section class="panel">
-      <div class="panel-title" id="viewerTitle">SELECTED FILE // RECORDING_001</div>
+      <div class="panel-title" id="viewerTitle">FILE ACCESS // RECORDING_001</div>
       <div class="viewer">
-        <div class="screen">
-          <div class="placeholder" id="placeholder">
-            <b>NO VIDEO DATA FOUND</b>
-            FOOTAGE HAS NOT BEEN ATTACHED TO THIS FILE.
+        <div class="gate" id="accessGate">
+          <div class="gate-mark">SECURE ARCHIVE TERMINAL</div>
+          <h2>ACCESS REQUIRED</h2>
+          <p>This recording is restricted.<br>Enter the assigned access code to continue.</p>
+          <input id="accessCode" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••" aria-label="Access code">
+          <button id="unlockButton" type="button">AUTHENTICATE</button>
+          <div id="gateMessage" aria-live="polite">AWAITING CREDENTIALS...</div>
+        </div>
+
+        <div id="recordingContent" class="hidden">
+          <div class="screen">
+            <div class="placeholder" id="placeholder">
+              <b>NO VIDEO DATA FOUND</b>
+              FOOTAGE HAS NOT BEEN ATTACHED TO THIS FILE.
+            </div>
+            <video id="footage" controls preload="metadata">
+              Your browser does not support video playback.
+            </video>
           </div>
-          <video id="footage" controls preload="metadata">
-            Your browser does not support video playback.
-          </video>
-        </div>
-
-        <div class="details">
-          <div class="detail"><label>LOCATION</label><span>Gnome Capital</span></div>
-          <div class="detail"><label>SESSION TYPE</label><span>Private Session</span></div>
-          <div class="detail"><label>DATE</label><span>Unknown</span></div>
-          <div class="detail"><label>FILE STATUS</label><span id="fileStatus" class="pending">AWAITING UPLOAD</span></div>
-        </div>
-
-        <div class="notes">
-          <label>ARCHIVE NOTES</label>
-          <p>Initial gameplay capture. No incident notes have been entered.</p>
+          <div class="details">
+            <div class="detail"><label>LOCATION</label><span>Private World</span></div>
+            <div class="detail"><label>SESSION TYPE</label><span>Private Session</span></div>
+            <div class="detail"><label>DATE</label><span>Unknown</span></div>
+            <div class="detail"><label>FILE STATUS</label><span id="fileStatus" class="locked">AWAITING UPLOAD</span></div>
+          </div>
+          <div class="notes">
+            <label>ARCHIVE NOTES</label>
+            <p>Initial private-world gameplay capture. No incident notes have been entered.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
-
   <div class="footer">END OF AVAILABLE RECORDS // DO NOT DISTRIBUTE</div>
 </div>
 
@@ -139,19 +155,49 @@ const video = document.getElementById("footage");
 const placeholder = document.getElementById("placeholder");
 const fileStatus = document.getElementById("fileStatus");
 const recordButton = document.getElementById("record001");
+const accessCode = document.getElementById("accessCode");
+const gateMessage = document.getElementById("gateMessage");
+const accessGate = document.getElementById("accessGate");
+const recordingContent = document.getElementById("recordingContent");
+const unlockButton = document.getElementById("unlockButton");
 
 recordButton.addEventListener("click", () => {
   recordButton.classList.add("active");
-  video.src = "recording-001.mp4";
-  video.style.display = "block";
-  placeholder.style.display = "none";
-  fileStatus.textContent = "LOADING FILE...";
-  video.load();
+  accessGate.classList.remove("hidden");
+  recordingContent.classList.add("hidden");
+  accessCode.value = "";
+  gateMessage.textContent = "AWAITING CREDENTIALS...";
+  accessCode.focus();
+});
+
+function authenticate() {
+  if (accessCode.value === "031") {
+    gateMessage.textContent = "ACCESS GRANTED";
+    gateMessage.style.color = "#8cae91";
+    accessGate.classList.add("hidden");
+    recordingContent.classList.remove("hidden");
+    video.src = "recording-001.mp4";
+    video.style.display = "block";
+    placeholder.style.display = "none";
+    fileStatus.textContent = "LOADING FILE...";
+    fileStatus.classList.add("locked");
+    video.load();
+  } else {
+    gateMessage.textContent = "ACCESS DENIED // INVALID CODE";
+    gateMessage.style.color = "#b45e58";
+    accessCode.value = "";
+    accessCode.focus();
+  }
+}
+
+unlockButton.addEventListener("click", authenticate);
+accessCode.addEventListener("keydown", event => {
+  if (event.key === "Enter") authenticate();
 });
 
 video.addEventListener("loadedmetadata", () => {
   fileStatus.textContent = "AVAILABLE";
-  fileStatus.classList.remove("pending");
+  fileStatus.classList.remove("locked");
 });
 
 video.addEventListener("error", () => {
@@ -159,7 +205,7 @@ video.addEventListener("error", () => {
   placeholder.style.display = "block";
   placeholder.innerHTML = "<b>VIDEO FILE NOT FOUND</b>Upload recording-001.mp4 to the repository root, then refresh this page.";
   fileStatus.textContent = "AWAITING UPLOAD";
-  fileStatus.classList.add("pending");
+  fileStatus.classList.add("locked");
 });
 </script>
 </body>

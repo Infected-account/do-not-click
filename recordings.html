@@ -40,27 +40,6 @@ h1 {
 .record span { display: block; margin-top: 7px; color: #65787d; font-size: 10px; }
 .locked { color: #a88b5a !important; }
 .viewer { padding: 16px; }
-.gate {
-  max-width: 420px; margin: 28px auto; padding: 24px;
-  border: 1px solid #293b40; background: #080d0f; text-align: center;
-}
-.gate-mark { color: #8fa5aa; font-size: 10px; letter-spacing: 3px; }
-.gate h2 { color: #d1dcde; font-size: 17px; letter-spacing: 2px; margin: 18px 0 8px; }
-.gate p { color: #718388; font-size: 11px; line-height: 1.7; }
-#accessCode {
-  width: 100%; margin-top: 12px; padding: 13px;
-  border: 1px solid #34484e; outline: none; background: #030607;
-  color: #d7e2e4; text-align: center; font: 18px "Courier New", monospace;
-  letter-spacing: 8px;
-}
-#accessCode:focus { border-color: #829ba1; box-shadow: 0 0 12px #607e8622; }
-#unlockButton {
-  width: 100%; margin-top: 12px; padding: 12px;
-  border: 1px solid #526a70; background: #142126; color: #cbd8da;
-  font: 11px "Courier New", monospace; letter-spacing: 2px; cursor: pointer;
-}
-#unlockButton:hover { background: #1b3036; }
-#gateMessage { min-height: 16px; margin-top: 13px; color: #a66b5f; font-size: 10px; letter-spacing: 1px; }
 .screen {
   position: relative; background: #020405; border: 1px solid #1d2b30;
   aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
@@ -97,13 +76,13 @@ h1 {
   <div class="subtitle">GAMEPLAY CAPTURE DATABASE</div>
 
   <div class="warning">
-    ARCHIVE NOTICE: Each recording requires an individual access code.
-    Unauthorized attempts may be logged.
+    ARCHIVE NOTICE: Some footage may be incomplete or corrupted.
+    Do not treat missing frames as evidence of a connection failure.
   </div>
 
   <main class="layout">
     <section class="panel">
-      <div class="panel-title">ARCHIVE INDEX // 01 FILE</div>
+      <div class="panel-title">AVAILABLE FILES // 01</div>
       <button class="record active" id="record001" type="button">
         <strong>RECORDING_001</strong>
         <span>PRIVATE WORLD // GAMEPLAY CAPTURE</span>
@@ -112,18 +91,8 @@ h1 {
     </section>
 
     <section class="panel">
-      <div class="panel-title" id="viewerTitle">FILE ACCESS // RECORDING_001</div>
+      <div class="panel-title" id="viewerTitle">SELECTED FILE // RECORDING_001</div>
       <div class="viewer">
-        <div class="gate" id="accessGate">
-          <div class="gate-mark">SECURE ARCHIVE TERMINAL</div>
-          <h2>ACCESS REQUIRED</h2>
-          <p>This recording is restricted.<br>Enter the assigned access code to continue.</p>
-          <input id="accessCode" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="•••" aria-label="Access code">
-          <button id="unlockButton" type="button">AUTHENTICATE</button>
-          <div id="gateMessage" aria-live="polite">AWAITING CREDENTIALS...</div>
-        </div>
-
-        <div id="recordingContent" class="hidden">
           <div class="screen">
             <div class="placeholder" id="placeholder">
               <b>NO VIDEO DATA FOUND</b>
@@ -143,7 +112,6 @@ h1 {
             <label>ARCHIVE NOTES</label>
             <p>Initial private-world gameplay capture. No incident notes have been entered.</p>
           </div>
-        </div>
       </div>
     </section>
   </main>
@@ -155,44 +123,14 @@ const video = document.getElementById("footage");
 const placeholder = document.getElementById("placeholder");
 const fileStatus = document.getElementById("fileStatus");
 const recordButton = document.getElementById("record001");
-const accessCode = document.getElementById("accessCode");
-const gateMessage = document.getElementById("gateMessage");
-const accessGate = document.getElementById("accessGate");
-const recordingContent = document.getElementById("recordingContent");
-const unlockButton = document.getElementById("unlockButton");
 
 recordButton.addEventListener("click", () => {
   recordButton.classList.add("active");
-  accessGate.classList.remove("hidden");
-  recordingContent.classList.add("hidden");
-  accessCode.value = "";
-  gateMessage.textContent = "AWAITING CREDENTIALS...";
-  accessCode.focus();
-});
-
-function authenticate() {
-  if (accessCode.value === "031") {
-    gateMessage.textContent = "ACCESS GRANTED";
-    gateMessage.style.color = "#8cae91";
-    accessGate.classList.add("hidden");
-    recordingContent.classList.remove("hidden");
-    video.src = "recording-001.mp4";
-    video.style.display = "block";
-    placeholder.style.display = "none";
-    fileStatus.textContent = "LOADING FILE...";
-    fileStatus.classList.add("locked");
-    video.load();
-  } else {
-    gateMessage.textContent = "ACCESS DENIED // INVALID CODE";
-    gateMessage.style.color = "#b45e58";
-    accessCode.value = "";
-    accessCode.focus();
-  }
-}
-
-unlockButton.addEventListener("click", authenticate);
-accessCode.addEventListener("keydown", event => {
-  if (event.key === "Enter") authenticate();
+  video.src = "recording-001.mp4";
+  video.style.display = "block";
+  placeholder.style.display = "none";
+  fileStatus.textContent = "LOADING FILE...";
+  video.load();
 });
 
 video.addEventListener("loadedmetadata", () => {

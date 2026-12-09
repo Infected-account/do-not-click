@@ -36,7 +36,7 @@
     }
 
     audioContext = audioContext || new AudioContextClass();
-    audioContext.resume();
+    audioContext.resume().catch(() => { button.textContent = "TAPE AUDIO: CLICK"; });
 
     master = audioContext.createGain();
     master.gain.value = 0.24;
@@ -105,15 +105,27 @@
   button.addEventListener("click", () => {
     if (!enabled) {
       enabled = true;
+      try { localStorage.setItem("vhsAudioEnabled", "yes"); } catch (e) {}
       startAudio();
       button.textContent = "TAPE AUDIO: ON";
       button.style.color = "#a8d28b";
       button.style.borderColor = "#526d3d";
     } else {
       stopAudio();
+      try { localStorage.removeItem("vhsAudioEnabled"); } catch (e) {}
       button.textContent = "TAPE AUDIO: OFF";
       button.style.color = "#bd7777";
       button.style.borderColor = "#653333";
     }
   });
+
+  try {
+    if (localStorage.getItem("vhsAudioEnabled") === "yes") {
+      enabled = true;
+      startAudio();
+      button.textContent = "TAPE AUDIO: ON";
+      button.style.color = "#a8d28b";
+      button.style.borderColor = "#526d3d";
+    }
+  } catch (e) {}
 })();

@@ -126,7 +126,7 @@ const recordButton = document.getElementById("record001");
 
 recordButton.addEventListener("click", () => {
   recordButton.classList.add("active");
-  video.src = "recording-001.mp4";
+  video.src = "recording-01.mp4";
   video.style.display = "block";
   placeholder.style.display = "none";
   fileStatus.textContent = "LOADING FILE...";
@@ -141,7 +141,7 @@ video.addEventListener("loadedmetadata", () => {
 video.addEventListener("error", () => {
   video.style.display = "none";
   placeholder.style.display = "block";
-  placeholder.innerHTML = "<b>VIDEO FILE NOT FOUND</b>Upload recording-001.mp4 to the repository root, then refresh this page.";
+  placeholder.innerHTML = "<b>VIDEO FILE NOT FOUND</b>Check that recording-01.mp4 is uploaded to the repository root, then refresh this page.";
   fileStatus.textContent = "AWAITING UPLOAD";
   fileStatus.classList.add("locked");
 });

@@ -115,7 +115,7 @@ h1 {
           </div>
           <div class="notes">
             <label>ARCHIVE NOTES</label>
-            <p>Initial private-world gameplay capture. No incident notes have been entered.</p>
+            <p id="archiveNotes">Initial private-world gameplay capture. No incident notes have been entered.</p>
           </div>
       </div>
     </section>
@@ -140,6 +140,7 @@ function loadRecording001() {
   selectRecord(recordButton);
   viewerTitle.textContent = "SELECTED FILE // RECORDING_001";
   document.getElementById("locationValue").textContent = "Private World";
+  document.getElementById("archiveNotes").textContent = "Initial private-world gameplay capture. No incident notes have been entered.";
   video.src = "https://pub-36d2bcc2f4424dc88cd33ab506cc4ed6.r2.dev/recording-01.mp4";
   video.style.display = "block";
   placeholder.style.display = "none";
@@ -152,6 +153,7 @@ function showPendingRecording002() {
   selectRecord(record002Button);
   viewerTitle.textContent = "SELECTED FILE // RECORDING_002";
   document.getElementById("locationValue").textContent = "Gnome Capital";
+  document.getElementById("archiveNotes").textContent = "incident notes: unusual recordings in final audio files.";
   video.pause();
   video.removeAttribute("src");
   video.load();

@@ -141,7 +141,7 @@ video.addEventListener("loadedmetadata", () => {
 video.addEventListener("error", () => {
   video.style.display = "none";
   placeholder.style.display = "block";
-  placeholder.innerHTML = "<b>VIDEO FILE NOT FOUND</b>Check that recording-01.mp4 is uploaded to the repository root, then refresh this page.";
+  placeholder.innerHTML = "<b>VIDEO FILE UNAVAILABLE</b>Check the Cloudflare R2 file URL and confirm the MOV video is supported by your browser, then refresh this page.";
   fileStatus.textContent = "AWAITING UPLOAD";
   fileStatus.classList.add("locked");
 });

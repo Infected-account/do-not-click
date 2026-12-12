@@ -28,7 +28,7 @@
   const tape = new Audio("./dewyproductions2022-real-vhs-169982.mp3");
   tape.loop = true;
   tape.preload = "auto";
-  tape.volume = 0.32;
+  tape.volume = 0.5;
 
   let enabled = false;
 

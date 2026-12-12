@@ -108,7 +108,7 @@ h1 {
             </video>
           </div>
           <div class="details">
-            <div class="detail"><label>LOCATION</label><span>Gnome Capital</span></div>
+            <div class="detail"><label>LOCATION</label><span id="locationValue">Private World</span></div>
             <div class="detail"><label>SESSION TYPE</label><span>Private Session</span></div>
             <div class="detail"><label>DATE</label><span>Unknown</span></div>
             <div class="detail"><label>FILE STATUS</label><span id="fileStatus" class="locked">AWAITING UPLOAD</span></div>
@@ -139,6 +139,7 @@ function selectRecord(button) {
 function loadRecording001() {
   selectRecord(recordButton);
   viewerTitle.textContent = "SELECTED FILE // RECORDING_001";
+  document.getElementById("locationValue").textContent = "Private World";
   video.src = "https://pub-36d2bcc2f4424dc88cd33ab506cc4ed6.r2.dev/recording-01.mp4";
   video.style.display = "block";
   placeholder.style.display = "none";
@@ -150,6 +151,7 @@ function loadRecording001() {
 function showPendingRecording002() {
   selectRecord(record002Button);
   viewerTitle.textContent = "SELECTED FILE // RECORDING_002";
+  document.getElementById("locationValue").textContent = "Gnome Capital";
   video.pause();
   video.removeAttribute("src");
   video.load();

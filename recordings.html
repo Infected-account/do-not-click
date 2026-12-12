@@ -86,7 +86,7 @@ h1 {
       <button class="record active" id="record001" type="button">
         <strong>RECORDING_001</strong>
         <span>PRIVATE WORLD // GAMEPLAY CAPTURE</span>
-        <span class="locked">STATUS: ENCRYPTED</span>
+        <span>STATUS: AVAILABLE</span>
       </button>
     </section>
 
@@ -124,14 +124,19 @@ const placeholder = document.getElementById("placeholder");
 const fileStatus = document.getElementById("fileStatus");
 const recordButton = document.getElementById("record001");
 
-recordButton.addEventListener("click", () => {
+function loadRecording001() {
   recordButton.classList.add("active");
   video.src = "https://pub-36d2bcc2f4424dc88cd33ab506cc4ed6.r2.dev/recording-01.mp4";
   video.style.display = "block";
   placeholder.style.display = "none";
   fileStatus.textContent = "LOADING FILE...";
   video.load();
-});
+}
+
+recordButton.addEventListener("click", loadRecording001);
+
+// Load the first available recording as soon as the archive opens.
+loadRecording001();
 
 video.addEventListener("loadedmetadata", () => {
   fileStatus.textContent = "AVAILABLE";

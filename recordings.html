@@ -88,6 +88,11 @@ h1 {
         <span>PRIVATE WORLD // GAMEPLAY CAPTURE</span>
         <span>STATUS: AVAILABLE</span>
       </button>
+      <button class="record" id="record002" type="button">
+        <strong>RECORDING_002</strong>
+        <span>UNKNOWN LOCATION // GAMEPLAY CAPTURE</span>
+        <span class="locked">STATUS: FOOTAGE PENDING</span>
+      </button>
     </section>
 
     <section class="panel">
@@ -123,17 +128,40 @@ const video = document.getElementById("footage");
 const placeholder = document.getElementById("placeholder");
 const fileStatus = document.getElementById("fileStatus");
 const recordButton = document.getElementById("record001");
+const record002Button = document.getElementById("record002");
+const viewerTitle = document.getElementById("viewerTitle");
+
+function selectRecord(button) {
+  document.querySelectorAll(".record").forEach(record => record.classList.remove("active"));
+  button.classList.add("active");
+}
 
 function loadRecording001() {
-  recordButton.classList.add("active");
+  selectRecord(recordButton);
+  viewerTitle.textContent = "SELECTED FILE // RECORDING_001";
   video.src = "https://pub-36d2bcc2f4424dc88cd33ab506cc4ed6.r2.dev/recording-01.mp4";
   video.style.display = "block";
   placeholder.style.display = "none";
   fileStatus.textContent = "LOADING FILE...";
+  fileStatus.classList.remove("locked");
   video.load();
 }
 
+function showPendingRecording002() {
+  selectRecord(record002Button);
+  viewerTitle.textContent = "SELECTED FILE // RECORDING_002";
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.style.display = "none";
+  placeholder.innerHTML = "<b>NO VIDEO DATA FOUND</b>THIS RECORDING HAS NOT YET BEEN RECOVERED.";
+  placeholder.style.display = "block";
+  fileStatus.textContent = "FOOTAGE PENDING";
+  fileStatus.classList.add("locked");
+}
+
 recordButton.addEventListener("click", loadRecording001);
+record002Button.addEventListener("click", showPendingRecording002);
 
 // Load the first available recording as soon as the archive opens.
 loadRecording001();
